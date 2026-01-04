@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config()
 import {router as userRoutes} from '../routes/userRoutes.js';
 import {router as commentRoutes} from '../routes/commentsRoutes.js';
+import kleur from 'kleur';
 import mongoose from "mongoose";
 mongoose.set('strictQuery', false);
 
@@ -38,7 +39,7 @@ class Server {
 
         this.db = mongoose.connection;
         this.db.on('error', console.error.bind(console, 'Error de conexión a MongoDB:'));
-        this.db.once('open', () => {console.log('Conexión exitosa a MongoDB');});
+        this.db.once('open', () => {console.log(kleur.blue().bold('🔵 Conexión exitosa a MongoDB'));});
     }
 
     middlewares() {
@@ -53,9 +54,9 @@ class Server {
 
     listen() {
         this.app.listen(process.env.PORT, () => {
-            console.log(`Servidor API escuchando en: ${process.env.PORT}`);
+            console.log(kleur.green().bold(`🟢 Servidor API escuchando en: ${process.env.PORT}`));
         })
-        console.log(`Puerto Mongo: ${process.env.DB_PORT}  /  Datos de conexión: ${process.env.DB_DATABASE} ${process.env.DB_URL}`);
+        console.log(kleur.blue().bold(`🔵 Mongo: ${process.env.DB_PORT}  /  Datos de conexión: ${process.env.DB_DATABASE} ${process.env.DB_URL}. Conectando...`));
     }
 }
 

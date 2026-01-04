@@ -17,6 +17,7 @@ const controlador = {
             const usuario = await UserModel.findOne({ id: idU });
 
             if (!usuario) {
+                console.log('‼️ Usuario no encontrado!');
                 return res.status(404).json({ msg: "Usuario no encontrado" });
             }
 
@@ -31,11 +32,11 @@ const controlador = {
             //Finalmente Guardamos en la base de datos.
             await nuevoComentario.save();
 
-            console.log("Comentario añadido correctamente:", nuevoComentario);
+            console.log("🔵 Comentario añadido correctamente:", nuevoComentario);
             res.status(201).json({ msg: "Comentario añadido correctamente", comentario: nuevoComentario });
 
         } catch (error) {
-            console.error("Error al añadir comentario:", error);
+            console.error("❌ Error al añadir comentario:", error);
             res.status(500).json({ msg: "Error al añadir comentario" });
         }
     },
@@ -44,14 +45,14 @@ const controlador = {
             const comentarios = await Comentario.find();
             if (comentarios.length > 0) {
                 console.log(comentarios)
-                console.log('Listado correcto!');
+                console.log('🔵Listado correcto!');
                 res.status(200).json(comentarios);
             } else {
-                console.log('No hay registros!');
+                console.log('‼️ No hay registros!');
                 res.status(200).json({ 'msg': 'No se han encontrado registros' });
             }
         } catch (error) {
-            console.error('Error al obtener comentarios:', error);
+            console.error('❌ Error al obtener comentarios:', error);
             res.status(500).json({ 'msg': 'Error al obtener comentarios' });
         }
     },
@@ -88,7 +89,7 @@ const controlador = {
             res.status(200).json(comentariosPorUsuario);
 
         } catch (error) {
-            console.error('Error al obtener comentarios por usuario:', error);
+            console.error('❌ Error al obtener comentarios por usuario:', error);
             res.status(500).json({ 'msg': 'Error al obtener comentarios' });
         }     
     },
@@ -131,7 +132,7 @@ const controlador = {
             res.status(200).json(comentariosPorUsuario);
 
         } catch (error) {
-            console.error('Error al obtener comentarios por usuario:', error);
+            console.error('❌ Error al obtener comentarios por usuario:', error);
             res.status(500).json({ 'msg': 'Error al obtener comentarios' });
         }     
     }
