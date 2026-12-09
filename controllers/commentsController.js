@@ -118,7 +118,7 @@ const controlador = {
                         _id: '$usuario.nombre',
                         comentarios: {
                             $push: { //$push agrega cada comentario dentro del array comentarios.
-                                commentId: '$_id',
+                                // commentId: '$_id',
                                 comment: '$comment',
                                 likes: '$likes',
                                 timestamp: '$timestamp'

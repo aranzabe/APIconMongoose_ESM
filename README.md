@@ -147,6 +147,27 @@ Ejemplo:
 use ejemplo2
 ```
 
+Exportar bases de datos enteras:
+```
+mongodump --db=nombre_de_tu_bd --out=/ruta/del/respaldo
+```
+
+Importar:
+```
+mongorestore --db=nombre_de_tu_bd /ruta/del/respaldo/nombre_de_tu_bd
+```
+
+Exportar una colección solamente:
+````
+mongoexport --db=nombre_de_tu_bd --collection=nombre_coleccion --out=coleccion.json
+````
+
+
+Importar la colección:
+```
+mongoimport --db=nombre_de_tu_bd --collection=nombre_coleccion --file=coleccion.json
+```
+
 ---
 
 ## 7. Inserción de documentos
@@ -276,6 +297,71 @@ db.usuarios.aggregate([
   }
 ])
 ```
+
+Si usamos `$uwind`: al aplicar `$unwind` sobre el array comentarios, los usuarios que tengan el array vacío (es decir, que no tengan comentarios) desaparecerán automáticamente del resultado. Ejecuta y observa la diferencia.
+
+```js
+db.usuarios.aggregate([
+  {
+    $lookup: {
+      from: "comments",
+      localField: "id",
+      foreignField: "idU",
+      as: "comentarios"
+    }
+  },
+  {
+    $unwind: "$comentarios"
+  },
+  {
+    $project: {
+      _id: 0,
+      id: 1,
+      nombre: 1,
+      comentarios: 1
+    }
+  }
+])
+````
+¿Qué hace $unwind?
+- Si un usuario tiene 3 comentarios, aparecerá 3 veces, una por cada comentario.
+- Si un usuario tiene 1 comentario, aparecerá una vez.
+- Si un usuario no tiene comentarios, no aparecerá en el resultado.
+
+
+Si queremos que aparezca agrupado pero que no muestre los usuarios sin comentarios, podemos usar `$match`:
+```js
+db.usuarios.aggregate([
+  {
+    $lookup: {
+      from: "comments",
+      localField: "id",
+      foreignField: "idU",
+      as: "comentarios"
+    }
+  },
+  {
+    $match: {
+      comentarios: { $ne: [] }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      id: 1,
+      nombre: 1,
+      comentarios: 1
+    }
+  }
+])
+````
+Selecciona únicamente los documentos cuyo array comentarios no esté vacío.
+
+| `$unwind` | `$match` |
+|---|---|
+| Descompone el array. | Mantiene el array. |
+| Un usuario puede aparecer varias veces. | Cada usuario aparece una sola vez. |
+| Los comentarios aparecen individualmente. | Los comentarios aparecen agrupados. |
 
 ---
 
